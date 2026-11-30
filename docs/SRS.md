@@ -1,246 +1,230 @@
-# Software Requirements Specification (SRS)
+# ONLINEBUY – SOFTWARE REQUIREMENTS SPECIFICATION
 
-**Project Name:** OnlineBuy  
-**Document Version:** 1.0  
-**Date:** 23 November 2026  
-
----
+**Version:** 2.0  
+**Project:** OnlineBuy  
+**Application Type:** Full-Stack E-Commerce Application  
 
 ## 1. Introduction
+OnlineBuy is a responsive e-commerce application where customers can browse products, view categories, view product details and manage their shopping cart.
+Administrators can manage products through a protected Admin Dashboard.
+The application uses its own MongoDB database. DummyJSON is not used.
 
-### 1.1 Purpose
-The purpose of this project is to develop a simple and responsive e-commerce website where users can browse products, view products by category, view product details, and manage their shopping cart.
+## 2. Project Objectives
+- Develop a responsive e-commerce frontend.
+- Develop a REST API using Node.js and Express.js.
+- Store products and users in MongoDB.
+- Implement JWT authentication.
+- Secure passwords using bcryptjs.
+- Implement customer and admin roles.
+- Develop Admin Dashboard with product CRUD.
+- Manage shopping cart using Redux Toolkit.
+- Deploy frontend and backend on Render.
 
-### 1.2 Project Scope
-The application will contain four main pages:
-* Home Page
-* Product Details Page
-* Category Products Page
-* Cart Page
+## 3. Technology Requirements
 
-Product information will be fetched dynamically using the DummyJSON API. Cart information will be managed using Redux Toolkit and stored in browser Local Storage.
+### Frontend
+- React + Vite
+- JavaScript
+- Tailwind CSS
+- Redux Toolkit
+- React Router DOM
+- Axios
+- React Icons
 
----
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- jsonwebtoken
+- bcryptjs
+- dotenv
+- cors
+- express-validator
 
-## 2. Technology Stack
+cookie-parser is not used.
 
-| Technology | Purpose |
-| :--- | :--- |
-| **React.js** | Frontend development |
-| **Vite** | Development and build tool |
-| **JavaScript** | Programming language |
-| **Tailwind CSS** | UI styling |
-| **Redux Toolkit** | State management |
-| **React Router DOM** | Page navigation |
-| **DummyJSON API** | Product data source |
-| **Browser Local Storage** | Cart data persistence |
-| **Render** | Application deployment |
+## 4. User Roles
 
----
+### 4.1 Customer
+- Register an account.
+- Log in and log out.
+- Browse products.
+- View product details.
+- Browse product categories.
+- Add products to cart.
+- Update product quantities.
+- Remove products from cart.
+- View cart total.
 
-## 3. Functional Requirements
+### 4.2 Administrator
+- Log in to the admin account.
+- Access Admin Dashboard.
+- View dashboard statistics.
+- View all products.
+- Add products.
+- Edit products.
+- Delete products.
+- Search and filter products.
 
-### 3.1 Home Page
-* Display all available products.
-* Fetch product information from the DummyJSON API.
-* Display all available product categories.
-* Allow users to browse products by category.
-* Display product images, names, and prices.
-* Provide an option to add products to the cart.
-* Provide navigation to other pages.
-* Display the cart item count.
+## 5. Functional Requirements
 
-### 3.2 Product Details Page
-* Display the selected product's details.
-* Show product image, name, price, description, and rating.
-* Fetch individual product information using the product ID.
-* Provide an Add to Cart option.
-* Allow users to select product quantity.
+### FR-01: User Registration
+- Users can register with name, email and password.
+- Email must be unique.
+- Passwords must be hashed using bcryptjs.
+- Public registration must create customer accounts only.
 
-### 3.3 Category Products Page
-* Display products based on the selected category.
-* Fetch category-wise products from the DummyJSON API.
-* Display product images, names, and prices.
-* Allow users to add products to the cart.
+### FR-02: User Login
+- Users can log in using email and password.
+- Passwords must be verified using bcryptjs.
+- Backend must generate JWT access tokens.
+- Invalid credentials must return an error.
 
-### 3.4 Cart Page
-* Display all products added to the cart.
-* Display product image, name, and price.
-* Allow users to increase or decrease product quantity.
-* Allow users to remove products from the cart.
-* Calculate and display the total cart amount.
-* Display the total number of cart items.
-* Display an appropriate message when the cart is empty.
+### FR-03: Authentication and Authorization
+- Protected APIs must verify JWT tokens.
+- Customers and administrators must have separate permissions.
+- Only administrators can access product modification APIs.
+- Frontend admin routes must be protected.
+- Backend authorization is mandatory regardless of frontend route protection.
 
----
+### FR-04: Product Management
+- Products must be stored in MongoDB.
+- Products must be retrieved through backend APIs.
+- Administrators can create, update and delete products.
+- Customers can view available products.
+- Product information must include title, description, price, category, stock and images.
 
-## 4. API Integration Requirements
+### FR-05: Product Seeder
+- Initial products must be inserted using a seeder function.
+- Seeder must prevent duplicate products using unique SKU.
+- Running the seeder repeatedly must not duplicate products.
+- Existing administrator-created products must be preserved.
 
-### 4.1 API Information
-* **API Provider:** DummyJSON
-* **Base API URL:** `https://dummyjson.com`
+### FR-06: Home Page
+- Display products.
+- Display categories.
+- Display product images, names and prices.
+- Navigate to product details.
+- Navigate to category products.
+- Add products to cart.
 
-### 4.2 API Endpoints
+### FR-07: Product Details
+- Display product information.
+- Display images, price, description and stock.
+- Allow quantity selection.
+- Allow products to be added to cart.
 
-| Purpose | HTTP Method | Endpoint |
-| :--- | :--- | :--- |
-| Get all products | `GET` | `/products` |
-| Get single product | `GET` | `/products/:id` |
-| Get all categories | `GET` | `/products/categories` |
-| Get category products | `GET` | `/products/category/:categoryName` |
+### FR-08: Category Products
+- Display selected category.
+- Fetch products by category.
+- Allow navigation to product details.
+- Allow adding products to cart.
 
-### 4.3 API Usage
-* **Home Page:** Fetch all products and categories.
-* **Product Details Page:** Fetch individual product details using product ID.
-* **Category Products Page:** Fetch products based on the selected category.
-* **Cart Page:** Display products managed by Redux Toolkit.
+### FR-09: Shopping Cart
+- Display cart products.
+- Increase and decrease quantity.
+- Remove products.
+- Calculate item subtotal.
+- Calculate total cart amount.
+- Save cart data in Local Storage.
+- Restore cart after refreshing the browser.
 
-### 4.4 API Requirements
-* Use JavaScript Fetch API or Axios for API communication.
-* Handle API loading states.
-* Handle API errors.
-* Display product information dynamically.
-* Use product IDs to identify products.
-* Do not hardcode product information.
+### FR-10: Admin Dashboard
+- Provide protected dashboard access.
+- Display total products, categories and stock.
+- Display product management table.
+- Provide Add, Edit and Delete operations.
+- Provide search, filtering and pagination.
+- Display validation and error messages.
 
-> **Note:** DummyJSON is a sample API. Product modifications are simulated and are not permanently stored on the server.
+## 6. Non-Functional Requirements
 
----
+### Performance
+- APIs should return data efficiently.
+- Product listing must support pagination.
+- Frontend should provide loading indicators.
 
-## 5. State Management and Local Storage
+### Security
+- Passwords must never be stored as plain text.
+- JWT secrets must be stored in environment variables.
+- Admin privileges must be checked on the backend.
+- API inputs must be validated.
+- Production communication must use HTTPS.
+- Authentication tokens must not be stored in Local Storage.
 
-Redux Toolkit will be used to manage the application state.
+### Responsiveness
+- Application must support desktop, tablet and mobile devices.
+- Admin Dashboard must also be responsive.
 
-### 5.1 Cart State
-The cart should contain:
-* Product ID
-* Product name
-* Product image
-* Product price
-* Product quantity
-* Total cart amount
+### Reliability
+- API errors must be handled properly.
+- Database connection errors must be handled.
+- Deleted or unavailable products must be handled safely.
 
-### 5.2 Cart Operations
-* Add product to cart.
-* Remove product from cart.
-* Increase product quantity.
-* Decrease product quantity.
-* Calculate total price.
-* Calculate total cart item count.
+## 7. Database Requirements
 
-### 5.3 Local Storage Integration
-* Cart data must be stored in browser Local Storage.
-* Redux Toolkit will manage the cart state.
-* Whenever a product is added, removed, or its quantity changes, the updated cart data must be saved to Local Storage.
-* When the application loads, cart data must be retrieved from Local Storage.
-* Cart data should remain available after refreshing or reopening the browser.
-* If no cart data exists in Local Storage, initialize the cart with an empty array.
+### User Collection
+- name
+- email
+- password
+- role
+- createdAt
+- updatedAt
 
-* **Local Storage Key:** `cartItems`
-* **Storage Format:** JSON
+### Product Collection
+- sku
+- title
+- description
+- price
+- discountPercentage
+- rating
+- stock
+- category
+- thumbnail
+- images
+- createdAt
+- updatedAt
 
-**Example:**
-```json
-{
-  "cartItems": [
-    {
-      "id": 1,
-      "title": "Product Name",
-      "price": 100,
-      "thumbnail": "product-image-url",
-      "quantity": 2
-    }
-  ]
-}
-```
+Email and SKU must have appropriate unique constraints.
 
-### 5.4 Data Storage Requirements
+## 8. Application Pages
 
-| Data | Storage Location |
-| :--- | :--- |
-| **Product information** | DummyJSON API |
-| **Cart information** | Browser Local Storage |
-| **Cart state** | Redux Toolkit |
-| **User information** | Not applicable in Version 1.0 |
+### Customer Pages
+- Home Page
+- Login Page
+- Registration Page
+- Product Details Page
+- Category Products Page
+- Cart Page
 
----
+### Admin Pages
+- Admin Dashboard
+- Product Management
+- Add Product
+- Edit Product
 
-## 6. Routing Requirements
+## 9. External Services
+- MongoDB Atlas for database hosting.
+- Render for frontend and backend deployment.
 
-React Router DOM will be used for navigation between the four pages.
+No DummyJSON product API integration is required.
 
-| Page | Route |
-| :--- | :--- |
-| **Home Page** | `/` |
-| **Product Details Page** | `/product/:id` |
-| **Category Products Page** | `/category/:categoryName` |
-| **Cart Page** | `/cart` |
-
----
-
-## 7. Non-Functional Requirements
-* The website should have a simple and user-friendly interface.
-* The application should be responsive on desktop, tablet, and mobile devices.
-* The application should provide smooth navigation.
-* API data should load efficiently.
-* The application should handle API errors properly.
-* Redux Toolkit should manage cart state.
-* Local Storage should maintain cart data between sessions.
-* The application should follow a reusable component structure.
-
----
-
-## 8. UI Requirements
-
-### 8.1 Brand Kit Reference
-The application's UI design must follow the provided Brand Kit file:
-* Use brand colors defined in the Brand Kit.
-* Follow the specified typography and font styles.
-* Maintain consistent button and component styles.
-* Follow the defined spacing and layout guidelines.
-* Use consistent visual elements across all four pages.
-* Maintain brand identity throughout the application.
-
-### 8.2 General UI Requirements
-* Use Tailwind CSS for styling.
-* Maintain a consistent design across all pages.
-* Display products using reusable product cards.
-* Provide a navigation bar with a cart icon.
-* Display the cart item count in the navigation bar.
-* Show appropriate loading and error messages.
-* Provide a user-friendly empty cart message.
-* Ensure responsive layouts for different screen sizes.
-
----
-
-## 9. Deployment Requirements
-* Use Vite to build the production application.
-* Deploy the application using Render.
-* Configure the production build command.
-* Configure the publish directory.
-* Configure SPA rewrite rules so React Router routes work after deployment.
-* Verify that all four pages work correctly in production.
-
-* **Build Command:** `npm run build`
-* **Publish Directory:** `dist`
-
----
-
-## 10. Future Enhancements
-The following features may be included in future versions:
-* User registration and login.
-* Product filtering and sorting.
-* Wishlist functionality.
-* Checkout functionality.
-* Online payment integration.
-* Order history.
-* User profile management.
-
----
+## 10. Project Completion Criteria
+The project is complete when:
+- User registration and login work.
+- JWT authentication works.
+- bcryptjs password hashing works.
+- Customer and admin permissions work.
+- Products load from MongoDB.
+- Product seeder works.
+- Admin product CRUD works.
+- All customer pages work.
+- Cart operations work.
+- Cart persists after refresh.
+- Responsive design is verified.
+- Frontend and backend are deployed successfully.
 
 ## 11. Conclusion
-This project aims to develop a simple and responsive e-commerce website using React and modern frontend technologies.
-
-Version 1.0 focuses on product browsing, category-based product listing, product details, API integration, and shopping cart management.
-
-The application will use DummyJSON as the product data source, Redux Toolkit for state management, Local Storage for cart persistence, React Router DOM for navigation, Tailwind CSS for styling, and Render for deployment.
+OnlineBuy Version 2.0 is a full-stack e-commerce application with customer authentication, MongoDB product management, an Admin Dashboard and shopping cart functionality.
+Development must follow this SRS, the Brand Kit, API Documentation and Project Milestone Document.
