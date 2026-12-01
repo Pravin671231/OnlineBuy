@@ -21,11 +21,11 @@ const LoginPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("formData",formData);
-    
+    console.log("formData", JSON.stringify(formData));
+
     try {
       await login(formData);
-      console.log("login response", formData);
+      console.log("login response", JSON.stringify(formData));
 
       navigate("/profile");
     } catch (error) {

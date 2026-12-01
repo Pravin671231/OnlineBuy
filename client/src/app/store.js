@@ -3,6 +3,7 @@ import productsReducer from "../features/products/productSlice";
 import cartReducer from "../features/carts/cartSlice";
 import favoriteReducer from "../features/favorites/favoritesSlice";
 import authReducer from "../features/auth/authSlice";
+import ownProductsReducer from "../features/ownProduct/ownProductSlice"
 
 export const store = configureStore({
   reducer: {
@@ -10,5 +11,6 @@ export const store = configureStore({
     carts: cartReducer,
     favorites: favoriteReducer,
     auth: authReducer,
+    ownProducts:ownProductsReducer
   },
 });
