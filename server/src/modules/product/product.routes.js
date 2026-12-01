@@ -9,6 +9,7 @@ import {
   deleteProductController,
 } from "./product.controller.js";
 import { adminMiddleware } from "../../middlewares/adminMiddleware.js";
+import authMiddleware from "../../middlewares/authMiddleware.js";
 
 const router = express.Router();
 
@@ -25,12 +26,12 @@ router.get("/", getAllProductsController);
 router.get("/:id", getProductByIdController);
 
 // CREATE PRODUCT
-router.post("/", adminMiddleware, createProductController);
+router.post("/", authMiddleware, adminMiddleware, createProductController);
 
 // UPDATE PRODUCT
-router.put("/:id", adminMiddleware, updateProductController);
+router.put("/:id", authMiddleware, adminMiddleware, updateProductController);
 
 // DELETE PRODUCT
-router.delete("/:id", adminMiddleware, deleteProductController);
+router.delete("/:id", authMiddleware, adminMiddleware, deleteProductController);
 
 export default router;

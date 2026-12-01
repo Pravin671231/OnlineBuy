@@ -1,7 +1,7 @@
 import genarateToken from "../../utils/genarateToken.js";
 import { comparePassword, hashedPassword } from "../../utils/password.js";
 import { createUser, findByEmail, findById } from "./user.repo.js";
-
+import jwt from "jsonwebtoken";
 export const registerUser = async (data) => {
   const { name, email, password } = data;
   const exiting = await findByEmail(email);
@@ -31,8 +31,10 @@ export const loginUser = async ({ email, password }) => {
   if (!isMatch) {
     throw new Error("Invalid email or password");
   }
-
-  const token = genarateToken(user._id);
+  //  console.log("User role from MongoDB:", user.role);
+  //  console.log("User ID:", user._id);
+  const token = genarateToken(user);
+  // console.log("Decoded JWT:", jwt.decode(token));
 
   // console.log("Generated token:", token);
 
