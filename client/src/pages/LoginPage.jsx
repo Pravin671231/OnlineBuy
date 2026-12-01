@@ -19,19 +19,22 @@ const LoginPage = () => {
     });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    console.log("formData", JSON.stringify(formData));
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    try {
-      await login(formData);
-      console.log("login response", JSON.stringify(formData));
-
+  try {
+    const response = await login(formData);
+    console.log("login response", response.data?.user?.role);
+    
+    if (response.data?.user?.role === "admin" || response.data?.user?.role === "admin") {
+      navigate("/admin");
+    } else {
       navigate("/profile");
-    } catch (error) {
-      console.log(error);
     }
-  };
+  } catch (error) {
+    console.log(error);
+  }
+};
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
