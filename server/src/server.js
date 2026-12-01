@@ -9,7 +9,12 @@ const app = express();
 
 app.use(express.json());
 connectDB();
-app.use(cors());
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL,
+    credentials: true,
+  }),
+);
 
 app.use("/api/health", (req, res) => {
   res.send("health server is running");

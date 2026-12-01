@@ -4,6 +4,11 @@ import MainLayout from "../Layouts/MainLayout";
 import CategoryPage from "../pages/CategoryPage";
 import CartPage from "../pages/CartPage";
 import FavoritePage from "../pages/FavoritePage";
+import RegisterPage from "../pages/RegisterPage";
+import LoginPage from "../pages/LoginPage";
+import ProfilePage from "../pages/ProfilePage";
+import ProtectedRoute from "./ProtectRoute";
+import AuthLayout from "../Layouts/AuthLayout";
 
 const AppRoutes = () => {
   return (
@@ -14,6 +19,13 @@ const AppRoutes = () => {
         <Route path="/cart" element={<CartPage />} />
         <Route path="/favorite" element={<FavoritePage />} />
       </Route>
+        <Route element={<AuthLayout />}>
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/login" element={<LoginPage />} />
+        </Route>
+        <Route element={<ProtectedRoute />}>
+          <Route path="/profile" element={<ProfilePage />} />
+        </Route>
     </Routes>
   );
 };
