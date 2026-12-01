@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 import mongoose from "mongoose";
 
@@ -12,30 +11,19 @@ const productSeeder = async () => {
 
     console.log("MongoDB connected successfully");
 
-    // PREPARE BULK OPERATIONS
-    const operations = productData.map((product) => ({
-      updateOne: {
-        filter: {
-          sku: product.sku,
-        },
-        update: {
-          $setOnInsert: product,
-        },
-        upsert: true,
-      },
-    }));
+    // DELETE ALL EXISTING PRODUCTS
+    await Product.deleteMany({});
 
-    // INSERT PRODUCTS WITHOUT DUPLICATES
-    const result = await Product.bulkWrite(operations, {
-      ordered: false,
-    });
+    console.log("Previous products deleted successfully");
+
+    // INSERT NEW PRODUCTS
+    const result = await Product.insertMany(productData);
 
     console.log("Product seeder completed successfully");
 
     console.log({
       totalProducts: productData.length,
-      insertedProducts: result.upsertedCount,
-      existingProducts: productData.length - result.upsertedCount,
+      insertedProducts: result.length,
     });
 
   } catch (error) {

@@ -51,3 +51,14 @@ export const getProfile = createAsyncThunk(
     }
   },
 );
+
+export const logoutUser = createAsyncThunk(
+  "auth/logout",
+  async (_, { rejectWithValue }) => {
+    try {
+      localStorage.removeItem("token");
+    } catch (error) {
+      rejectWithValue(error.response?.data.error || error?.message);
+    }
+  },
+);

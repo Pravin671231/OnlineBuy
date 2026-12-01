@@ -1,5 +1,10 @@
 import { useDispatch, useSelector } from "react-redux";
-import { getProfile, loginUser, registerUser } from "../features/auth/authThunk";
+import {
+  getProfile,
+  loginUser,
+  logoutUser,
+  registerUser,
+} from "../features/auth/authThunk";
 
 export const useAuth = () => {
   const dispatch = useDispatch();
@@ -17,5 +22,9 @@ export const useAuth = () => {
     return dispatch(getProfile()).unwrap();
   };
 
-  return { loading, error, data, register, login, profile };
+  const logout = () => {
+    return dispatch(logoutUser()).unwrap();
+  };
+
+  return { loading, error, data, register, login, profile, logout };
 };

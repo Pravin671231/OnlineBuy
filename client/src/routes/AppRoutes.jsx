@@ -9,6 +9,8 @@ import LoginPage from "../pages/LoginPage";
 import ProfilePage from "../pages/ProfilePage";
 import ProtectedRoute from "./ProtectRoute";
 import AuthLayout from "../Layouts/AuthLayout";
+import AdminPage from "../pages/AdminPage";
+import AdminLayout from "../Layouts/AdminLayout";
 
 const AppRoutes = () => {
   return (
@@ -26,6 +28,10 @@ const AppRoutes = () => {
         <Route element={<ProtectedRoute />}>
           <Route path="/profile" element={<ProfilePage />} />
         </Route>
+
+         <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<AdminPage />} />
+      </Route>
     </Routes>
   );
 };

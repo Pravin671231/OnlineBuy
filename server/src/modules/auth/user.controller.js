@@ -13,17 +13,11 @@ export const login = async (req, res) => {
   const result = await loginUser(req.body);
 
   //   console.log("Login result:", result);
+  // console.log("role", result.role);
 
   res.status(200).json({
     message: "Login successfully",
-    data: {
-      user: {
-        name: result.name,
-        email: result.email,
-        role: result.role,
-      },
-      token: result.token,
-    },
+    data:result,
   });
 };
 

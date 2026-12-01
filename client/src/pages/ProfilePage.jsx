@@ -6,15 +6,15 @@ import { useSelector } from "react-redux";
 const ProfilePage = () => {
   const navigate = useNavigate();
 
- const authState = useSelector((state) => state.auth);
+  const authState = useSelector((state) => state.auth);
 
-console.log("AUTH STATE:", authState);
+  console.log("AUTH STATE:", authState);
 
-const { loading, error, data,  } = authState;
-const {profile}=useAuth()
+  // const { loading, error, data,  } = authState;
+  const { profile, loading, error, data } = useAuth();
 
   // Get Profile API
- 
+
   useEffect(() => {
     profile().catch((err) => {
       console.log("Profile error:", err);
@@ -22,7 +22,6 @@ const {profile}=useAuth()
   }, []);
 
   console.log("Profile component data:", data);
-
 
   if (loading) {
     return (

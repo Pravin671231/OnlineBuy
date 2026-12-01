@@ -1,134 +1,449 @@
 
 const productData = [
   {
-    sku: "ELEC-001",
-    title: "iPhone 15 Pro",
-    description:
-      "Apple iPhone 15 Pro with 256GB storage, A17 Pro chip and advanced camera system.",
-    price: 129999,
-    discountPercentage: 10,
-    rating: 4.8,
-    stock: 25,
-    category: "Electronics",
-    thumbnail:
-      "https://images.unsplash.com/photo-1592750475338-74b7b21085ab",
-    images: [
-      "https://images.unsplash.com/photo-1592750475338-74b7b21085ab",
-      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
+    "sku": "BEA-ESS-ESS-001",
+    "title": "Essence Mascara Lash Princess",
+    "description": "The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.",
+    "price": 9.99,
+    "discountPercentage": 10.48,
+    "rating": 2.56,
+    "stock": 99,
+    "category": "beauty",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"
     ]
   },
   {
-    sku: "ELEC-002",
-    title: "Samsung Galaxy S24 Ultra",
-    description:
-      "Samsung flagship smartphone with AMOLED display and advanced AI camera features.",
-    price: 119999,
-    discountPercentage: 12,
-    rating: 4.7,
-    stock: 30,
-    category: "Electronics",
-    thumbnail:
-      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9",
-    images: [
-      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
+    "sku": "BEA-GLA-EYE-002",
+    "title": "Eyeshadow Palette with Mirror",
+    "description": "The Eyeshadow Palette with Mirror offers a versatile range of eyeshadow shades for creating stunning eye looks. With a built-in mirror, it's convenient for on-the-go makeup application.",
+    "price": 19.99,
+    "discountPercentage": 18.19,
+    "rating": 2.86,
+    "stock": 34,
+    "category": "beauty",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/1.webp"
     ]
   },
   {
-    sku: "ELEC-003",
-    title: "MacBook Air M3",
-    description:
-      "Apple MacBook Air powered by M3 chip with lightweight design and powerful performance.",
-    price: 134999,
-    discountPercentage: 8,
-    rating: 4.9,
-    stock: 15,
-    category: "Electronics",
-    thumbnail:
-      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8",
-    images: [
-      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8"
+    "sku": "BEA-VEL-POW-003",
+    "title": "Powder Canister",
+    "description": "The Powder Canister is a finely milled setting powder designed to set makeup and control shine. With a lightweight and translucent formula, it provides a smooth and matte finish.",
+    "price": 14.99,
+    "discountPercentage": 9.84,
+    "rating": 4.64,
+    "stock": 89,
+    "category": "beauty",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/powder-canister/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/beauty/powder-canister/1.webp"
     ]
   },
   {
-    sku: "FASH-001",
-    title: "Nike Air Max Shoes",
-    description:
-      "Comfortable running shoes with lightweight cushioning and breathable material.",
-    price: 8999,
-    discountPercentage: 15,
-    rating: 4.5,
-    stock: 50,
-    category: "Fashion",
-    thumbnail:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
-    images: [
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff"
+    "sku": "BEA-CHI-LIP-004",
+    "title": "Red Lipstick",
+    "description": "The Red Lipstick is a classic and bold choice for adding a pop of color to your lips. With a creamy and pigmented formula, it provides a vibrant and long-lasting finish.",
+    "price": 12.99,
+    "discountPercentage": 12.16,
+    "rating": 4.36,
+    "stock": 91,
+    "category": "beauty",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/1.webp"
     ]
   },
   {
-    sku: "FASH-002",
-    title: "Premium Cotton T-Shirt",
-    description:
-      "Premium cotton round-neck T-shirt suitable for everyday casual wear.",
-    price: 999,
-    discountPercentage: 20,
-    rating: 4.3,
-    stock: 100,
-    category: "Fashion",
-    thumbnail:
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab",
-    images: [
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+    "sku": "BEA-NAI-NAI-005",
+    "title": "Red Nail Polish",
+    "description": "The Red Nail Polish offers a rich and glossy red hue for vibrant and polished nails. With a quick-drying formula, it provides a salon-quality finish at home.",
+    "price": 8.99,
+    "discountPercentage": 11.44,
+    "rating": 4.32,
+    "stock": 79,
+    "category": "beauty",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp"
     ]
   },
   {
-    sku: "HOME-001",
-    title: "Modern Table Lamp",
-    description:
-      "Modern decorative table lamp for bedroom and living room interiors.",
-    price: 2499,
-    discountPercentage: 10,
-    rating: 4.4,
-    stock: 40,
-    category: "Home & Living",
-    thumbnail:
-      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c",
-    images: [
-      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c"
+    "sku": "FRA-CAL-CAL-006",
+    "title": "Calvin Klein CK One",
+    "description": "CK One by Calvin Klein is a classic unisex fragrance, known for its fresh and clean scent. It's a versatile fragrance suitable for everyday wear.",
+    "price": 49.99,
+    "discountPercentage": 1.89,
+    "rating": 4.37,
+    "stock": 29,
+    "category": "fragrances",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
+      "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/2.webp",
+      "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/3.webp"
     ]
   },
   {
-    sku: "HOME-002",
-    title: "Modern Sofa",
-    description:
-      "Comfortable modern sofa with premium fabric upholstery for living rooms.",
-    price: 45999,
-    discountPercentage: 5,
-    rating: 4.6,
-    stock: 12,
-    category: "Home & Living",
-    thumbnail:
-      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc",
-    images: [
-      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc"
+    "sku": "FRA-CHA-CHA-007",
+    "title": "Chanel Coco Noir Eau De",
+    "description": "Coco Noir by Chanel is an elegant and mysterious fragrance, featuring notes of grapefruit, rose, and sandalwood. Perfect for evening occasions.",
+    "price": 129.99,
+    "discountPercentage": 16.51,
+    "rating": 4.26,
+    "stock": 58,
+    "category": "fragrances",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
+      "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/2.webp",
+      "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/3.webp"
     ]
   },
   {
-    sku: "ACCS-001",
-    title: "Wireless Headphones",
-    description:
-      "Wireless over-ear headphones with comfortable cushions and high-quality sound.",
-    price: 5999,
-    discountPercentage: 18,
-    rating: 4.5,
-    stock: 60,
-    category: "Accessories",
-    thumbnail:
-      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
-    images: [
-      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e"
+    "sku": "FRA-DIO-DIO-008",
+    "title": "Dior J'adore",
+    "description": "J'adore by Dior is a luxurious and floral fragrance, known for its blend of ylang-ylang, rose, and jasmine. It embodies femininity and sophistication.",
+    "price": 89.99,
+    "discountPercentage": 14.72,
+    "rating": 3.8,
+    "stock": 98,
+    "category": "fragrances",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
+      "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/2.webp",
+      "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/3.webp"
+    ]
+  },
+  {
+    "sku": "FRA-DOL-DOL-009",
+    "title": "Dolce Shine Eau de",
+    "description": "Dolce Shine by Dolce & Gabbana is a vibrant and fruity fragrance, featuring notes of mango, jasmine, and blonde woods. It's a joyful and youthful scent.",
+    "price": 69.99,
+    "discountPercentage": 0.62,
+    "rating": 3.96,
+    "stock": 4,
+    "category": "fragrances",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/fragrances/dolce-shine-eau-de/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/fragrances/dolce-shine-eau-de/1.webp",
+      "https://cdn.dummyjson.com/product-images/fragrances/dolce-shine-eau-de/2.webp",
+      "https://cdn.dummyjson.com/product-images/fragrances/dolce-shine-eau-de/3.webp"
+    ]
+  },
+  {
+    "sku": "FRA-GUC-GUC-010",
+    "title": "Gucci Bloom Eau de",
+    "description": "Gucci Bloom by Gucci is a floral and captivating fragrance, with notes of tuberose, jasmine, and Rangoon creeper. It's a modern and romantic scent.",
+    "price": 79.99,
+    "discountPercentage": 14.39,
+    "rating": 2.74,
+    "stock": 91,
+    "category": "fragrances",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/1.webp",
+      "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/2.webp",
+      "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/3.webp"
+    ]
+  },
+  {
+    "sku": "FUR-ANN-ANN-011",
+    "title": "Annibale Colombo Bed",
+    "description": "The Annibale Colombo Bed is a luxurious and elegant bed frame, crafted with high-quality materials for a comfortable and stylish bedroom.",
+    "price": 1899.99,
+    "discountPercentage": 8.57,
+    "rating": 4.77,
+    "stock": 88,
+    "category": "furniture",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/1.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/2.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/3.webp"
+    ]
+  },
+  {
+    "sku": "FUR-ANN-ANN-012",
+    "title": "Annibale Colombo Sofa",
+    "description": "The Annibale Colombo Sofa is a sophisticated and comfortable seating option, featuring exquisite design and premium upholstery for your living room.",
+    "price": 2499.99,
+    "discountPercentage": 14.4,
+    "rating": 3.92,
+    "stock": 60,
+    "category": "furniture",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/1.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/2.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/3.webp"
+    ]
+  },
+  {
+    "sku": "FUR-FUR-BED-013",
+    "title": "Bedside Table African Cherry",
+    "description": "The Bedside Table in African Cherry is a stylish and functional addition to your bedroom, providing convenient storage space and a touch of elegance.",
+    "price": 299.99,
+    "discountPercentage": 19.09,
+    "rating": 2.87,
+    "stock": 64,
+    "category": "furniture",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/1.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/2.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/3.webp"
+    ]
+  },
+  {
+    "sku": "FUR-KNO-KNO-014",
+    "title": "Knoll Saarinen Executive Conference Chair",
+    "description": "The Knoll Saarinen Executive Conference Chair is a modern and ergonomic chair, perfect for your office or conference room with its timeless design.",
+    "price": 499.99,
+    "discountPercentage": 2.01,
+    "rating": 4.88,
+    "stock": 26,
+    "category": "furniture",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/1.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/2.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/3.webp"
+    ]
+  },
+  {
+    "sku": "FUR-BAT-WOO-015",
+    "title": "Wooden Bathroom Sink With Mirror",
+    "description": "The Wooden Bathroom Sink with Mirror is a unique and stylish addition to your bathroom, featuring a wooden sink countertop and a matching mirror.",
+    "price": 799.99,
+    "discountPercentage": 8.8,
+    "rating": 3.59,
+    "stock": 7,
+    "category": "furniture",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/1.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/2.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/3.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-APP-016",
+    "title": "Apple",
+    "description": "Fresh and crisp apples, perfect for snacking or incorporating into various recipes.",
+    "price": 1.99,
+    "discountPercentage": 12.62,
+    "rating": 4.19,
+    "stock": 8,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/apple/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/apple/1.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-BEE-017",
+    "title": "Beef Steak",
+    "description": "High-quality beef steak, great for grilling or cooking to your preferred level of doneness.",
+    "price": 12.99,
+    "discountPercentage": 9.61,
+    "rating": 4.47,
+    "stock": 86,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/beef-steak/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/beef-steak/1.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-FOO-018",
+    "title": "Cat Food",
+    "description": "Nutritious cat food formulated to meet the dietary needs of your feline friend.",
+    "price": 8.99,
+    "discountPercentage": 9.58,
+    "rating": 3.13,
+    "stock": 46,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/cat-food/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/cat-food/1.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-CHI-019",
+    "title": "Chicken Meat",
+    "description": "Fresh and tender chicken meat, suitable for various culinary preparations.",
+    "price": 9.99,
+    "discountPercentage": 13.7,
+    "rating": 3.19,
+    "stock": 97,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/chicken-meat/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/chicken-meat/1.webp",
+      "https://cdn.dummyjson.com/product-images/groceries/chicken-meat/2.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-COO-020",
+    "title": "Cooking Oil",
+    "description": "Versatile cooking oil suitable for frying, sautéing, and various culinary applications.",
+    "price": 4.99,
+    "discountPercentage": 9.33,
+    "rating": 4.8,
+    "stock": 10,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/cooking-oil/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/cooking-oil/1.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-CUC-021",
+    "title": "Cucumber",
+    "description": "Crisp and hydrating cucumbers, ideal for salads, snacks, or as a refreshing side.",
+    "price": 1.49,
+    "discountPercentage": 0.16,
+    "rating": 4.07,
+    "stock": 84,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/cucumber/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/cucumber/1.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-FOO-022",
+    "title": "Dog Food",
+    "description": "Specially formulated dog food designed to provide essential nutrients for your canine companion.",
+    "price": 10.99,
+    "discountPercentage": 10.27,
+    "rating": 4.55,
+    "stock": 71,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/dog-food/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/dog-food/1.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-EGG-023",
+    "title": "Eggs",
+    "description": "Fresh eggs, a versatile ingredient for baking, cooking, or breakfast.",
+    "price": 2.99,
+    "discountPercentage": 11.05,
+    "rating": 2.53,
+    "stock": 9,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/eggs/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/eggs/1.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-FIS-024",
+    "title": "Fish Steak",
+    "description": "Quality fish steak, suitable for grilling, baking, or pan-searing.",
+    "price": 14.99,
+    "discountPercentage": 4.23,
+    "rating": 3.78,
+    "stock": 74,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/fish-steak/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/fish-steak/1.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-GRE-025",
+    "title": "Green Bell Pepper",
+    "description": "Fresh and vibrant green bell pepper, perfect for adding color and flavor to your dishes.",
+    "price": 1.29,
+    "discountPercentage": 0.16,
+    "rating": 3.25,
+    "stock": 33,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/green-bell-pepper/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/green-bell-pepper/1.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-GRE-026",
+    "title": "Green Chili Pepper",
+    "description": "Spicy green chili pepper, ideal for adding heat to your favorite recipes.",
+    "price": 0.99,
+    "discountPercentage": 1,
+    "rating": 3.66,
+    "stock": 3,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/green-chili-pepper/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/green-chili-pepper/1.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-HON-027",
+    "title": "Honey Jar",
+    "description": "Pure and natural honey in a convenient jar, perfect for sweetening beverages or drizzling over food.",
+    "price": 6.99,
+    "discountPercentage": 14.4,
+    "rating": 3.97,
+    "stock": 34,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/honey-jar/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/honey-jar/1.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-CRE-028",
+    "title": "Ice Cream",
+    "description": "Creamy and delicious ice cream, available in various flavors for a delightful treat.",
+    "price": 5.49,
+    "discountPercentage": 8.69,
+    "rating": 3.39,
+    "stock": 27,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/ice-cream/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/ice-cream/1.webp",
+      "https://cdn.dummyjson.com/product-images/groceries/ice-cream/2.webp",
+      "https://cdn.dummyjson.com/product-images/groceries/ice-cream/3.webp",
+      "https://cdn.dummyjson.com/product-images/groceries/ice-cream/4.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-JUI-029",
+    "title": "Juice",
+    "description": "Refreshing fruit juice, packed with vitamins and great for staying hydrated.",
+    "price": 3.99,
+    "discountPercentage": 12.06,
+    "rating": 3.94,
+    "stock": 50,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/juice/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/juice/1.webp"
+    ]
+  },
+  {
+    "sku": "GRO-BRD-KIW-030",
+    "title": "Kiwi",
+    "description": "Nutrient-rich kiwi, perfect for snacking or adding a tropical twist to your dishes.",
+    "price": 2.49,
+    "discountPercentage": 15.22,
+    "rating": 4.93,
+    "stock": 99,
+    "category": "groceries",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/groceries/kiwi/thumbnail.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/kiwi/1.webp"
     ]
   }
-];
+]
 
 export default productData;
