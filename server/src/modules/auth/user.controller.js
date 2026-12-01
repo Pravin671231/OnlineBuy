@@ -20,6 +20,7 @@ export const login = async (req, res) => {
       user: {
         name: result.name,
         email: result.email,
+        role: result.role,
       },
       token: result.token,
     },
@@ -37,6 +38,7 @@ export const profile = async (req, res) => {
       user: {
         name: result.user.name,
         email: result.user.email,
+        role: result.user.role,
       },
     },
   });

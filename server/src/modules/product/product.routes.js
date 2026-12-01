@@ -1,14 +1,14 @@
-
 import express from "express";
 
 import {
   getAllProductsController,
   getProductByIdController,
-//   getProductsByCategoryController,
+  //   getProductsByCategoryController,
   createProductController,
   updateProductController,
   deleteProductController,
 } from "./product.controller.js";
+import { adminMiddleware } from "../../middlewares/adminMiddleware.js";
 
 const router = express.Router();
 
@@ -25,12 +25,12 @@ router.get("/", getAllProductsController);
 router.get("/:id", getProductByIdController);
 
 // CREATE PRODUCT
-router.post("/", createProductController);
+router.post("/", adminMiddleware, createProductController);
 
 // UPDATE PRODUCT
-router.put("/:id", updateProductController);
+router.put("/:id", adminMiddleware, updateProductController);
 
 // DELETE PRODUCT
-router.delete("/:id", deleteProductController);
+router.delete("/:id", adminMiddleware, deleteProductController);
 
 export default router;
