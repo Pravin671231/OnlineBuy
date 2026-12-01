@@ -7,14 +7,34 @@ import {
   productUpdateById,
   productDeleteById,
   productCount,
-
 } from "./product.repo.js";
 
-// GET ALL PRODUCTS - Home Page
-export const getAllProducts = async () => {
-  const products = await productFindAll();
+import {
+  pagination,
+  paginationResponse,
+} from "../../utils/pagination.js";
 
-  return products;
+// GET ALL PRODUCTS - Home Page WITH PAGINATION
+export const getAllProducts = async (page, limit) => {
+  const {
+    page: currentPage,
+    limit: perPage,
+  } = pagination(page, limit);
+
+  const { products, totalProducts } = await productFindAll(
+    {},
+    currentPage,
+    perPage
+  );
+
+  return {
+    products,
+    pagination: paginationResponse(
+      totalProducts,
+      currentPage,
+      perPage
+    ),
+  };
 };
 
 // GET PRODUCT BY ID - Product Details
@@ -37,9 +57,7 @@ export const getProductsByCategory = async (categoryName) => {
 
 // CREATE PRODUCT
 export const createProduct = async (payload) => {
-  const product = await productCreate(payload);
-
-  return product;
+  return await productCreate(payload);
 };
 
 // UPDATE PRODUCT
@@ -50,9 +68,7 @@ export const updateProduct = async (id, payload) => {
     throw new Error("Product not found");
   }
 
-  const updatedProduct = await productUpdateById(id, payload);
-
-  return updatedProduct;
+  return await productUpdateById(id, payload);
 };
 
 // DELETE PRODUCT
@@ -70,24 +86,3 @@ export const deleteProduct = async (id) => {
 export const getProductCount = async () => {
   return await productCount();
 };
-
-// COUNT PRODUCTS BY CATEGORY
-// export const getProductCountByCategory = async (categoryName) => {
-//   return await productCountByCategory(categoryName);
-// };
-
-// SEARCH PRODUCTS
-// export const searchProducts = async (searchTerm) => {
-//   if (!searchTerm || !searchTerm.trim()) {
-//     throw new Error("Search term is required");
-//   }
-
-//   const products = await productSearch(searchTerm.trim());
-
-//   return products;
-// };
-
-// GET LATEST PRODUCTS
-// export const getLatestProducts = async (limit = 10) => {
-//   return await productFindLatest(limit);
-// };
