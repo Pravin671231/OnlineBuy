@@ -39,9 +39,13 @@ export const loginUser = async ({ email, password }) => {
   // console.log("Generated token:", token);
 
   return {
-    name: user.name,
-    email: user.email,
-    token: token,
+   user: {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+    token,
   };
 };
 
